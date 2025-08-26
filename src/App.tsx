@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useCallback, useState } from "react"
 import { questions } from "./assets/questions"
 import Button from "./components/Button";
 import Options from "./components/Options";
@@ -20,21 +20,22 @@ function App() {
   const [userAnswers, setUserAnswers] = useState<UserAnswer[]>([]);
   const [chartData, setChartData] = useState<number[]>([]);
 
-  function handlePrev() {
+  const handlePrev = useCallback(function () {
     if (questionNum > 0) {
       setQuestionNum(questionNum - 1);
     }
-  }
+  }, [])
 
-  function handleNext() {
+
+  const handleNext = useCallback(function () {
     if (questionNum < data.length - 1) {
       setQuestionNum(questionNum + 1);
     }
-  }
+  }, [])
 
-  function handleSave() {
+
+  const handleSave = useCallback(function () {
     if (!selected) return;
-
     const newAnswer: UserAnswer = {
       questionNumber: questionNum,
       selectedAnswer: selected,
@@ -42,12 +43,11 @@ function App() {
       isCorrect: data[questionNum].answer === selected,
     };
 
-    // Update existing or add new
     setUserAnswers((prev) => {
       const filtered = prev.filter((ans) => ans.questionNumber !== questionNum);
       return [...filtered, newAnswer];
     });
-  }
+  }, [])
 
   function handleEnd() {
     setEnded(true);
